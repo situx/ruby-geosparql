@@ -19,7 +19,6 @@ jobs:
   build:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
 
     steps:
@@ -31,13 +30,13 @@ jobs:
          doxygen Doxyfile
          ls html/
          cd ..
-    - name: Setup Pages
-      uses: actions/configure-pages@v5
-    - name: Upload artifact
-      uses: actions/upload-pages-artifact@v3
+    - name: Deploy 🚀
+      uses: JamesIves/github-pages-deploy-action@releases/v4
       with:
-          # Upload entire repository
-          path: 'docs/html/'
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v5
+         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         BRANCH: gh-pages
+         clean: false
+         FOLDER: docs/html/
+
+
+         
