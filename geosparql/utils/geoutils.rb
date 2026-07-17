@@ -4,12 +4,7 @@ require 'json'
 require 'yaml'
 require 'rgeo'
 require 'rgeo-kml'
-
-
-
-
 class LiteralUtils
-
 
   GEOF = "http://www.opengis.net/def/function/geosparql/"
   GEOFEXT = "http://www.opengis.net/def/function/geosparql/ext/"
@@ -42,7 +37,7 @@ class LiteralUtils
     #  native_interface: :ffi,
     #  srid:srid.to_i
     #)
-    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i)
+    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i,has_z_coordinate: true)
     RGeo::Feature.cast(geo, factory: factory)
   end
 
@@ -60,7 +55,7 @@ class LiteralUtils
     #  native_interface: :ffi,
     #  srid:srid.to_i
     #)
-    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i)
+    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i,has_z_coordinate: true)
 
     parser = RGeo::WKRep::WKTParser.new(factory,support_ewkt: true)
 
@@ -74,7 +69,7 @@ class LiteralUtils
     #  native_interface: :ffi,
     #  srid:srid.to_i
     #)
-    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i)
+    factory = RGeo::Cartesian.preferred_factory(srid: srid.to_i,has_z_coordinate: true)
     parser = RGeo::WKB::Parser.new(factory)
     parser.parse(wkb_string)
   end
